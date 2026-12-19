@@ -1,0 +1,209 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { toestelNaam, toestellen, elementKleur } from '../../../data/site.js';
+
+const kleur = (id) => elementKleur(toestellen.find((t) => t.id === id)?.element);
+const kort = (id) => toestellen.find((t) => t.id === id)?.kort ?? toestelNaam(id);
+
+const plekken = [
+  { naam: 'De kerktoren', tijd: 'Blauw uur', met: ['pocket', 'action'], tekst: 'De bedevaartskerk heeft de hoogste toren van het Salzburgerland. In het blauwe uur steekt de verlichte spits af tegen de donkere bergen.' },
+  { naam: 'Natrun, 1.163 m', tijd: '08:30 – 09:45', met: ['pocket', 'action'], tekst: 'In ruim vier minuten boven met de gondel. Laag ochtendlicht strijkt langs de zuidwand van het Steinerne Meer. Geen plek voor een drone.' },
+  { naam: 'Aberg-Langeck, 1.900 m', tijd: '10:30 – 14:00', met: ['pocket', 'action'], tekst: 'Brede pistes tegenover de zuidwand van de Hochkönig. Goed voor bomen op de voorgrond en beelden vanaf de ski’s.' },
+  { naam: 'Gabühel, 1.634 m', tijd: '11:00 – 13:30', met: ['pocket', 'action'], tekst: 'Halverwege de Königstour en dichter bij de Hochkönig. Zet iemand klein in beeld, dan zie je pas hoe groot de wand is.' },
+  { naam: 'Panoramarundweg', tijd: '14:45 – 16:20', met: ['mini', 'pocket'], tekst: 'Pad 21c boven het dorp, daarna 21b naar de Gastegkapel. 3,75 kilometer, ongeveer een uur. Het dal ligt al in de schaduw terwijl de rotsen oplichten.' },
+  { naam: 'De Triefen', tijd: '11:00 – 14:00', met: ['pocket', 'action'], tekst: 'Bij Hinterthal druppelt een brede bron over de rots. Na een paar dagen vorst hangen er gordijnen van ijs. Een natuurmonument, dus zonder drone. Bekijk eerst het lawinebericht.' },
+  { naam: 'Rodelbaan Jufenalm', tijd: 'Na zonsondergang', met: ['action'], tekst: 'Ongeveer 2,5 kilometer verlichte baan terug naar het dorp. Camera op de borst, gewone kleuren, helm op.' },
+];
+
+const instellingen = [
+  ['Beeld', '4K 25 of 50', '4K Custom 50', '4K 25 of 50'],
+  ['Kleur', 'D-Log', 'D-Log M', 'D-Log M'],
+  ['ISO', '400 – 1600', '100 – 1600', '100 – 800'],
+  ['EV op sneeuw', '+0,3', '+0,3', '0 tot +0,3'],
+  ['Witbalans zon', '5500 K', '5500 K', '5500 K'],
+  ['Witbalans bewolkt', '6200 K', '6200 K', '6200 K'],
+  ['Stabilisatie', 'Follow', 'RockSteady', 'Stand C'],
+  ['Kou, volgens DJI', 'vanaf 0 °C', 'vanaf −20 °C', 'vanaf −10 °C'],
+];
+
+const nd = [
+  ['Volle zon', 'ND256', 'ND256', 'ND32', 'ND16', 'ND128', 'ND128'],
+  ['Dunne wolken', 'ND256', 'ND64', 'ND8', 'ND8', 'ND32', 'ND32'],
+  ['Bewolkt', 'ND64', 'ND64', 'ND8', 'geen', 'ND32', 'ND8'],
+  ['Bos, sneeuwval', 'ND16', 'ND16', 'geen', 'geen', 'ND8', 'geen'],
+];
+
+const situaties = [
+  ['Vanaf de ski’s', 'action', '4K Custom 50, HorizonBalancing', '1/200 of korter', 'geen'],
+  ['Skiër laten langskomen', 'pocket', '4K 50, Tilt Locked', '1/100', 'ND256'],
+  ['Sprong, vast punt', 'action', '4K 4:3, 100 fps, f/2.8', '1/200', 'ND16'],
+  ['Landschap', 'pocket', '4K 25, Follow', '± 1/125', 'ND256'],
+  ['Landschap uit de lucht', 'mini', '4K 25, stand C', '1/50 – 1/80', 'ND128'],
+  ['Wolken, timelapse', 'action', 'elke 3 s, 20 min, f/4.0, statief', 'auto', 'geen'],
+  ['Van zon naar lichtjes', 'action', 'elke 4 s, 1 uur, 5000 K', 'auto', 'geen'],
+  ['Gondel omhoog', 'action', 'Hyperlapse 30×', 'auto', 'geen'],
+];
+---
+<Base
+  titel="Filmen in de sneeuw: Maria Alm"
+  beschrijving="Gids voor filmen rond Maria Alm en de Hochkönig in de winter: plekken, licht, instellingen en ND-filters voor DJI Mini 5 Pro, Action 6 en Pocket 4."
+>
+  <div class="lb-paginakop lb-marge">
+    <h1>Filmen in de sneeuw</h1>
+    <div class="lb-rule lb-rule--kort"></div>
+    <p>
+      Maria Alm en de Hochkönig in de winter. Waar het licht valt, welke camera erbij past en
+      hoe je hem instelt.
+    </p>
+  </div>
+
+  <div class="gids-beeld lb-marge">
+    <img src="/img/gids/maria-alm.svg" width="1190" height="960" alt="Tekening van een bergdorp met een spitse kerktoren, besneeuwde daken en de maan boven de rotsen." />
+  </div>
+
+  <section class="lb-marge lb-sectie">
+    <div class="lb-sectiekop"><h2>Zeven plekken</h2></div>
+    <div class="gids-plekken">
+      {plekken.map((p) => (
+        <article>
+          <h3>{p.naam}</h3>
+          <p class="gids-tijd">{p.tijd}</p>
+          <p>{p.tekst}</p>
+          <p class="gids-met">
+            {p.met.map((id) => <span><i style={`background:${kleur(id)}`}></i>{kort(id)}</span>)}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="lb-marge lb-sectie">
+    <div class="lb-proza">
+      <div>
+        <h2>Het licht rond kerst</h2>
+        <p>
+          De zon komt rond 07:50 op en gaat rond 16:25 onder. Op zijn hoogst staat hij maar
+          19 graden boven de horizon. Je hebt dus de hele dag lange schaduwen en reliëf in de
+          sneeuw.
+        </p>
+        <p>
+          Door de bergen in het zuidwesten ligt het dorp al rond 14:30 tot 15:00 in de schaduw.
+          De wanden van het Steinerne Meer kijken op het zuiden en houden het licht tot het
+          eind. Richt je camera in de late middag dus omhoog.
+        </p>
+      </div>
+      <div class="lb-kaart">
+        <ul class="lb-lijst">
+          <li><b>Blauw uur</b><span>07:05 – 07:30</span></li>
+          <li><b>Zon op</b><span>07:50</span></li>
+          <li><b>Hoogste punt</b><span>12:05</span></li>
+          <li><b>Zon onder</b><span>16:25</span></li>
+          <li><b>Blauw uur</b><span>16:45 – 17:10</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="lb-marge lb-sectie">
+    <div class="lb-sectiekop"><h2>Instellingen</h2></div>
+    <p class="gids-in">
+      Automatisch filmen kan prima in de sneeuw, als je drie dingen zelf vastzet: witbalans,
+      hoogste ISO en kleurprofiel.
+    </p>
+    <div class="gids-tabel" tabindex="0" role="region" aria-label="Instellingen per camera">
+      <table>
+        <thead><tr><th scope="col"></th>{['pocket', 'action', 'mini'].map((id) => <th scope="col"><i style={`background:${kleur(id)}`}></i>{kort(id)}</th>)}</tr></thead>
+        <tbody>{instellingen.map(([k, ...w]) => <tr><th scope="row">{k}</th>{w.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-marge lb-sectie">
+    <div class="lb-sectiekop"><h2>ND-filters</h2></div>
+    <p class="gids-in">
+      Zelf uitgerekend, met ISO 400 voor de Pocket 4 en ISO 100 voor de andere twee. Het zijn
+      startpunten. Kijk altijd naar het histogram.
+    </p>
+    <div class="gids-tabel" tabindex="0" role="region" aria-label="ND-filter per lichtsoort">
+      <table>
+        <thead>
+          <tr><td></td>{['pocket', 'action', 'mini'].map((id) => <th scope="colgroup" colspan="2"><i style={`background:${kleur(id)}`}></i>{kort(id)}</th>)}</tr>
+          <tr><td></td><th scope="col">25 fps</th><th scope="col">50 fps</th><th scope="col">f/2.8, 50 fps</th><th scope="col">f/4.0, 50 fps</th><th scope="col">25 fps</th><th scope="col">50 fps</th></tr>
+        </thead>
+        <tbody>{nd.map(([k, ...w]) => <tr><th scope="row">{k}</th>{w.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-marge lb-sectie">
+    <div class="lb-sectiekop"><h2>Per situatie</h2></div>
+    <div class="gids-tabel" tabindex="0" role="region" aria-label="Instellingen per situatie">
+      <table>
+        <thead><tr><th scope="col">Wat</th><th scope="col">Camera</th><th scope="col">Stand</th><th scope="col">Sluiter</th><th scope="col">ND in de zon</th></tr></thead>
+        <tbody>{situaties.map(([wat, id, stand, sluiter, filter]) => (
+          <tr><th scope="row">{wat}</th><td class="gids-cam"><i style={`background:${kleur(id)}`}></i>{kort(id)}</td><td>{stand}</td><td>{sluiter}</td><td>{filter}</td></tr>
+        ))}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lb-marge lb-sectie">
+    <div class="lb-proza">
+      <div>
+        <h2>Met de drone</h2>
+        <p>
+          Boven het natuurgebied Kalkhochalpen, waar het Steinerne Meer in ligt, mag je niet
+          onder 500 meter vliegen, opstijgen of landen. Filmen in die richting mag wel, zolang
+          je buiten de grens blijft. Controleer elke plek in Austro Control Dronespace en op de
+          SAGIS-kaart van Salzburg.
+        </p>
+        <p>
+          Vlieg niet bij liften en ook niet boven een piste die net dicht is. Pistenbully’s
+          werken dan soms met strakke staalkabels die je bijna niet ziet.
+        </p>
+        <p>
+          Een droneverzekering is in Oostenrijk verplicht. Regels veranderen, dus kijk voor
+          vertrek op <a class="gids-link" href="https://www.dronespace.at" rel="noopener" target="_blank">dronespace.at</a>.
+        </p>
+      </div>
+      <div>
+        <h2>Kou en kleur</h2>
+        <p>
+          Houd accu’s op je lijf. Stop een camera buiten al in een dichte zak voordat je naar
+          binnen gaat, dan slaat het vocht op het plastic neer. De Pocket 4 is niet waterdicht
+          en niet gemaakt voor vorst. Film er kort mee en stop hem weer weg.
+        </p>
+        <p>
+          De Pocket 4 filmt in D-Log, de andere twee in D-Log M. Geef elke camera zijn eigen LUT
+          van DJI. Maak daarna pas helderheid, witbalans en verzadiging gelijk.
+        </p>
+      </div>
+    </div>
+    <p class="gids-noot">
+      Samengesteld uit de specificaties van DJI, de Salzburgse wettekst en lokale wandel- en
+      skisites, stand december 2026. Nog niet ter plekke getest.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .gids-beeld { padding-top: clamp(24px, 4vw, 44px); }
+  .gids-beeld img { display: block; width: 100%; height: clamp(240px, 46vw, 560px); object-fit: cover; object-position: 50% 100%; border-radius: var(--lb-r-kader); }
+  .gids-plekken { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(26px, 3.6vw, 44px); padding-top: clamp(22px, 3vw, 34px); }
+  .gids-plekken article { border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 16px; }
+  .gids-plekken h3 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+  .gids-plekken p { margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--lb-ink-70); text-wrap: pretty; }
+  .gids-plekken .gids-tijd { margin-top: 4px; color: var(--lb-ink); font-variant-numeric: tabular-nums; }
+  .gids-plekken .gids-met { display: flex; gap: 16px; font-size: 13px; margin-top: 12px; }
+  .gids-met span { display: inline-flex; align-items: center; }
+  i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; flex: none; }
+  .gids-in { margin: 14px 0 0; max-width: 62ch; font-size: clamp(14px, 2.2vw, 16px); line-height: 1.75; color: var(--lb-ink-70); }
+  .gids-tabel { overflow-x: auto; margin-top: 20px; }
+  table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); color: var(--lb-ink-70); font-weight: 400; vertical-align: top; }
+  thead th { color: var(--lb-ink); font-weight: 600; white-space: nowrap; }
+  tbody th { color: var(--lb-ink); font-weight: 500; }
+  .gids-cam { white-space: nowrap; }
+  .gids-link { text-decoration: underline; text-underline-offset: 3px; }
+  .gids-noot { margin: clamp(28px, 4vw, 44px) 0 0; max-width: 70ch; font-size: 13px; line-height: 1.7; color: var(--lb-ink-55); }
+</style>

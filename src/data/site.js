@@ -37,6 +37,7 @@ export const menu = [
   /* Het logo linksboven gaat naar de homepage, dus die staat niet in het menu. */
   { label: 'Beeld',   href: '/werk/' },
   { label: 'Films',   href: '/films/' },
+  { label: 'Gids',    href: '/gids/maria-alm/' },
   { label: 'Over',    href: '/over/' },
   { label: 'Contact', href: '/contact/' },
 ];
