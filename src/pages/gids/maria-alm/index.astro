@@ -55,6 +55,10 @@ const situaties = [
       Maria Alm en de Hochkönig in de winter. Waar het licht valt, welke camera erbij past en
       hoe je hem instelt.
     </p>
+    <div class="gids-downloads">
+      <a class="lb-knop" href="/downloads/filmen-in-de-sneeuw-maria-alm.pdf" download>Hele gids, pdf, 18 pagina’s</a>
+      <a class="lb-knop lb-knop--rand" href="/downloads/cheatsheet-filmen-in-de-sneeuw.pdf" download>Cheatsheet, pdf, 1 pagina</a>
+    </div>
   </div>
 
   <div class="gids-beeld lb-marge">
@@ -187,6 +191,7 @@ const situaties = [
 </Base>
 
 <style>
+  .gids-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
   .gids-beeld { padding-top: clamp(24px, 4vw, 44px); }
   .gids-beeld img { display: block; width: 100%; height: clamp(240px, 46vw, 560px); object-fit: cover; object-position: 50% 100%; border-radius: var(--lb-r-kader); }
   .gids-plekken { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(26px, 3.6vw, 44px); padding-top: clamp(22px, 3vw, 34px); }
